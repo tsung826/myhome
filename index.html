@@ -989,18 +989,18 @@
             budList.innerHTML = '';
             tripData.budget.forEach((item, idx) => {
                 budList.innerHTML += `
-                    <div class="bg-white p-3 rounded-xl shadow-sm flex justify-between items-center relative">
-                        <div class="text-sm flex-1">
-                            ${isEditMode ? `<input class="edit-input font-bold mb-1" value="${item.item}" onchange="updateData('budget', ${idx}, 'item', this.value)">` : `<div class="font-bold text-gray-800">${item.item}</div>`}
-                            ${isEditMode ? `<div class="flex gap-1"><input class="edit-input text-[10px] w-16" value="${item.category}" onchange="updateData('budget', ${idx}, 'category', this.value)"> <input class="edit-input text-[10px] w-16" value="${item.method}" onchange="updateData('budget', ${idx}, 'method', this.value)"></div>` : `<div class="text-[10px] text-gray-400">${item.category} | ${item.method}</div>`}
-                            ${isEditMode ? `<input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="${item.notes}" onchange="updateData('contacts', ${idx}, 'notes', this.value)">` : `<div class="text-[10px] text-gray-400 mt-2 italic">備註: ${item.notes}</div>`}
-                        </div>
-                        <div class="text-right ml-2">
-                            ${isEditMode ? `<div class="flex items-center justify-end gap-1"><input class="edit-input w-16 text-right text-sm font-bold" value="${item.actual}" onchange="updateData('budget', ${idx}, 'actual', this.value)"> <input class="edit-input w-12 text-xs" value="${item.currency}" onchange="updateData('budget', ${idx}, 'currency', this.value)"></div>` : `<div class="text-sm font-bold text-gray-800">${item.actual} <span class="text-[10px]">${item.currency}</span></div>`}
-                            ${isEditMode ? `<input class="edit-input w-16 text-right text-[10px] text-gray-400" value="${item.est}" onchange="updateData('budget', ${idx}, 'est', this.value)">` : `<div class="text-[10px] text-gray-400 line-through">預算 ${item.est}</div>`}
-                        </div>
-                        ${isEditMode ? `<button onclick="deleteItem('budget', ${idx})" class="absolute -right-2 top-1/2 -translate-y-1/2 text-red-400 p-2"><i class="fas fa-trash"></i></button>` : ''}
-                    </div>`;
+                   <div class="bg-white p-3 rounded-xl shadow-sm flex justify-between items-center relative">
+            <div class="text-sm flex-1">
+                ${isEditMode ? `<input class="edit-input font-bold mb-1" value="${item.item}" onchange="updateData('budget', ${idx}, 'item', this.value)">` : `<div class="font-bold text-gray-800">${item.item}</div>`}
+                ${isEditMode ? `<div class="flex gap-1"><input class="edit-input text-[10px] w-16" value="${item.category}" onchange="updateData('budget', ${idx}, 'category', this.value)"> <input class="edit-input text-[10px] w-16" value="${item.method}" onchange="updateData('budget', ${idx}, 'method', this.value)"></div>` : `<div class="text-[10px] text-gray-400">${item.category} | ${item.method}</div>`}
+                ${isEditMode ? `<input class="edit-input text-[10px] text-gray-400 mt-2 italic" placeholder="備註..." value="${item.notes || ''}" onchange="updateData('budget', ${idx}, 'notes', this.value)">` : (item.notes ? `<div class="text-[10px] text-gray-400 mt-1 italic">${item.notes}</div>` : '')}
+            </div>
+            <div class="text-right ml-2">
+                ${isEditMode ? `<div class="flex items-center justify-end gap-1"><input class="edit-input w-16 text-right text-sm font-bold" value="${item.actual}" onchange="updateData('budget', ${idx}, 'actual', this.value)"> <input class="edit-input w-12 text-xs" value="${item.currency}" onchange="updateData('budget', ${idx}, 'currency', this.value)"></div>` : `<div class="text-sm font-bold text-indigo-600">${Number(item.actual).toLocaleString()} <span class="text-xs">${item.currency}</span></div>`}
+                ${isEditMode ? `<input class="edit-input w-16 text-right text-[10px] text-gray-400" placeholder="預估" value="${item.est || ''}" onchange="updateData('budget', ${idx}, 'est', this.value)">` : (item.est ? `<div class="text-[10px] text-gray-400">預估: ${item.est}</div>` : '')}
+            </div>
+            ${isEditMode ? `<button onclick="deleteItem('budget', ${idx})" class="absolute -right-2 top-1/2 -translate-y-1/2 text-red-400 p-2"><i class="fas fa-trash"></i></button>` : ''}
+        </div>`;
             });
 
             // Contacts
