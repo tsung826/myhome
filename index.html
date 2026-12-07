@@ -163,6 +163,21 @@
                                 <div class="text-xs text-gray-400 mt-2 italic"><input class="edit-input" value="住宿到17日 10:00退房 (含早餐)" onchange="updateData('itinerary', 3, 'notes', this.value)"></div>
                             </div>
                             <button onclick="deleteItem('itinerary', 3)" class="absolute top-2 right-2 text-red-400 p-2"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm mb-3 border-l-4 border-indigo-400 flex items-start gap-3 relative">
+                            <input type="checkbox" class="mt-1.5 w-4 h-4 rounded" onchange="updateData('itinerary', 9, 'done', this.checked)">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center mb-1">
+                                    <input class="edit-input w-20 text-xs" value="16:30" onchange="updateData('itinerary', 9, 'time', this.value)">
+                                    <input class="edit-input w-16 text-xs" value="景點" onchange="updateData('itinerary', 9, 'category', this.value)">
+                                </div>
+                                <input class="edit-input font-bold mb-1" value="新活動" onchange="updateData('itinerary', 9, 'activity', this.value)">
+                                <div class="text-xs text-gray-500 flex items-center gap-1">
+                                    <i class="fas fa-map-marker-alt"></i> <input class="edit-input" value="" onchange="updateData('itinerary', 9, 'location', this.value)">
+                                </div>
+                                <div class="text-xs text-gray-400 mt-2 italic"><input class="edit-input" value="" onchange="updateData('itinerary', 9, 'notes', this.value)"></div>
+                            </div>
+                            <button onclick="deleteItem('itinerary', 9)" class="absolute top-2 right-2 text-red-400 p-2"><i class="fas fa-trash"></i></button>
                         </div></div><div>
                     <div class="flex justify-between items-center mb-3">
                         <h3 class="font-bold text-gray-600 flex items-center gap-2"><i class="far fa-calendar"></i> <input class="edit-input w-32" value="2027-01-16" onchange="updateDate('2027-01-16', this.value)"></h3>
@@ -427,7 +442,7 @@
                         <div class="text-sm flex-1">
                             <input class="edit-input font-bold mb-1" value="住宿" onchange="updateData('budget', 1, 'item', this.value)">
                             <div class="flex gap-1"><input class="edit-input text-[10px] w-16" value="食宿" onchange="updateData('budget', 1, 'category', this.value)"> <input class="edit-input text-[10px] w-16" value="信用卡" onchange="updateData('budget', 1, 'method', this.value)"></div>
-                            <input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="山形Richmond Hotel" onchange="updateData('budget', 1, 'notes', this.value)">
+                            <input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="山形 Richmond Hotel" onchange="updateData('budget', 1, 'notes', this.value)">
                         </div>
                         <div class="text-right ml-2">
                             <div class="flex items-center justify-end gap-1"><input class="edit-input w-16 text-right text-sm font-bold" value="24850" onchange="updateData('budget', 1, 'actual', this.value)"> <input class="edit-input w-12 text-xs" value="JPY" onchange="updateData('budget', 1, 'currency', this.value)"></div>
@@ -439,7 +454,7 @@
                         <div class="text-sm flex-1">
                             <input class="edit-input font-bold mb-1" value="住宿" onchange="updateData('budget', 2, 'item', this.value)">
                             <div class="flex gap-1"><input class="edit-input text-[10px] w-16" value="食宿" onchange="updateData('budget', 2, 'category', this.value)"> <input class="edit-input text-[10px] w-16" value="信用卡" onchange="updateData('budget', 2, 'method', this.value)"></div>
-                            <input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="" onchange="updateData('budget', 2, 'notes', this.value)">
+                            <input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="仙台 Hotel Vista" onchange="updateData('budget', 2, 'notes', this.value)">
                         </div>
                         <div class="text-right ml-2">
                             <div class="flex items-center justify-end gap-1"><input class="edit-input w-16 text-right text-sm font-bold" value="89469" onchange="updateData('budget', 2, 'actual', this.value)"> <input class="edit-input w-12 text-xs" value="JPY" onchange="updateData('budget', 2, 'currency', this.value)"></div>
@@ -451,7 +466,7 @@
                         <div class="text-sm flex-1">
                             <input class="edit-input font-bold mb-1" value="住宿" onchange="updateData('budget', 3, 'item', this.value)">
                             <div class="flex gap-1"><input class="edit-input text-[10px] w-16" value="食宿" onchange="updateData('budget', 3, 'category', this.value)"> <input class="edit-input text-[10px] w-16" value="信用卡" onchange="updateData('budget', 3, 'method', this.value)"></div>
-                            <input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="" onchange="updateData('budget', 3, 'notes', this.value)">
+                            <input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="東京 Ginza Capital Hotel " onchange="updateData('budget', 3, 'notes', this.value)">
                         </div>
                         <div class="text-right ml-2">
                             <div class="flex items-center justify-end gap-1"><input class="edit-input w-16 text-right text-sm font-bold" value="20913" onchange="updateData('budget', 3, 'actual', this.value)"> <input class="edit-input w-12 text-xs" value="JPY" onchange="updateData('budget', 3, 'currency', this.value)"></div>
@@ -461,9 +476,9 @@
                     </div>
                     <div class="bg-white p-3 rounded-xl shadow-sm flex justify-between items-center relative">
                         <div class="text-sm flex-1">
-                            <input class="edit-input font-bold mb-1" value="巴士" onchange="updateData('budget', 4, 'item', this.value)">
+                            <input class="edit-input font-bold mb-1" value="往返巴士" onchange="updateData('budget', 4, 'item', this.value)">
                             <div class="flex gap-1"><input class="edit-input text-[10px] w-16" value="交通" onchange="updateData('budget', 4, 'category', this.value)"> <input class="edit-input text-[10px] w-16" value="信用卡" onchange="updateData('budget', 4, 'method', this.value)"></div>
-                            <input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="" onchange="updateData('budget', 4, 'notes', this.value)">
+                            <input class="edit-input text-[10px] text-gray-400 mt-2 italic" value="山形 銀山溫泉" onchange="updateData('budget', 4, 'notes', this.value)">
                         </div>
                         <div class="text-right ml-2">
                             <div class="flex items-center justify-end gap-1"><input class="edit-input w-16 text-right text-sm font-bold" value="4965" onchange="updateData('budget', 4, 'actual', this.value)"> <input class="edit-input w-12 text-xs" value="JPY" onchange="updateData('budget', 4, 'currency', this.value)"></div>
@@ -693,6 +708,15 @@
       "category": "住宿",
       "notes": "住宿到18日 10:00退房 (不含早餐)",
       "done": false
+    },
+    {
+      "date": "2027-01-15",
+      "time": "16:30",
+      "activity": "銀山溫泉",
+      "location": "山形縣",
+      "category": "景點",
+      "notes": "",
+      "done": false
     }
   ],
   "restaurants": [
@@ -789,17 +813,17 @@
       "actual": "20913",
       "currency": "JPY",
       "method": "信用卡",
-      "notes": ""
+      "notes": "東京 Ginza Capital Hotel "
     },
     {
       "date": "",
-      "item": "巴士",
+      "item": "往返巴士",
       "category": "交通",
       "est": "",
       "actual": "4965",
       "currency": "JPY",
       "method": "信用卡",
-      "notes": ""
+      "notes": "山形 銀山溫泉"
     }
   ],
   "contacts": [
